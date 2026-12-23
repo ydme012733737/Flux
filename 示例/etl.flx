@@ -1,0 +1,17 @@
+# ETL: rensa en sats användarrader, behåll godkända poäng och publicera namn.
+källa rå = [
+  {namn: "Ada", poäng: 91},
+  {namn: "Bo", poäng: 64},
+  {namn: "Cy", poäng: 78},
+  {namn: "Dee", poäng: 52},
+  {namn: "Eve", poäng: 87}
+]
+
+nod godkända = filtrera(rå, funktion(rad) => rad["poäng"] >= 60)
+nod namn = transformera(godkända, funktion(rad) => versal(rad["namn"]))
+nod antal = längd(namn)
+nod rapport = förena(namn, ", ")
+
+sänka publicerad = rapport
+skriv(rapport)
+skriv(antal)

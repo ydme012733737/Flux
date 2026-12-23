@@ -1,0 +1,40 @@
+# Procedur och DAG: variabler, medan, om/annars, rekursion och filinläsning.
+variabel ack = 0
+variabel i = 1
+
+medan i <= 5 {
+  om i % 2 == 0 {
+    ack = ack + i
+  } annars {
+    ack = ack + i * 10
+  }
+  i = i + 1
+}
+skriv(ack)
+
+funktion fakultet(n) {
+  om n <= 1 {
+    retur 1
+  }
+  retur n * fakultet(n - 1)
+}
+skriv(fakultet(5))
+
+funktion summera(till) {
+  variabel k = 0
+  variabel acc = 0
+  medan k < till {
+    k = k + 1
+    acc = acc + k
+  }
+  retur acc
+}
+skriv(summera(10))
+
+variabel hälsning = läsfil("示例/meddelande.txt")
+skriv(hälsning)
+
+källa tal = [1, 2, 3, 4]
+nod kvadrater = transformera(tal, funktion(x) => x * x)
+sänka total = summa(kvadrater)
+skriv(total)

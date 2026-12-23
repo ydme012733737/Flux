@@ -1,0 +1,11 @@
+# Aggregering: kvadrater av ett område, summan av de jämna kvadraterna och medelvärdet.
+källa xs = område(1, 11)
+nod kvadrater = transformera(xs, funktion(x) => x * x)
+nod jämna = filtrera(kvadrater, funktion(x) => x % 2 == 0)
+nod total = reducera(jämna, 0, funktion(ack, x) => ack + x)
+nod medel = total / längd(jämna)
+
+sänka statistik = {antal: längd(jämna), total: total, medel: medel}
+skriv(total)
+skriv(text(medel))
+skriv(statistik)

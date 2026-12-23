@@ -1,0 +1,18 @@
+# Ett förgrenat teampipeline: egna poster, stängningar och strängutdata.
+källa personer = [
+  {namn: "iris", roll: "eng", timmar: 38},
+  {namn: "jolt", roll: "ops", timmar: 42},
+  {namn: "koda", roll: "eng", timmar: 45},
+  {namn: "lume", roll: "design", timmar: 31}
+]
+
+nod ingenjörer = filtrera(personer, funktion(p) => p["roll"] == "eng")
+nod timmar = transformera(ingenjörer, funktion(p) => p["timmar"])
+nod total = summa(timmar)
+nod medel = total / längd(timmar)
+nod versala_namn = transformera(ingenjörer, funktion(p) => versal(p["namn"]))
+
+sänka sammandrag = {team: versala_namn, total: total, medel: medel}
+skriv(förena(versala_namn, " + "))
+skriv(total)
+skriv(medel)

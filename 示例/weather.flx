@@ -1,0 +1,16 @@
+# Villkorliga noder: klassificera mätvärden och förgrena till varma / kalla fack.
+källa mätvärden = [-4, 12, 0, 27, 31, -9, 33]
+
+nod etiketter = transformera(mätvärden, funktion(t) =>
+  om t >= 28 då "varm"
+  annars om t < 0 då "kall"
+  annars "mild")
+
+nod varma = filtrera(etiketter, funktion(e) => e == "varm")
+nod kalla = filtrera(etiketter, funktion(e) => e == "kall")
+nod milda = filtrera(etiketter, funktion(e) => e == "mild")
+nod sammanfattning = {varm: längd(varma), kall: längd(kalla), mild: längd(milda)}
+
+sänka klassificerad = sammanfattning
+skriv(sammanfattning)
+skriv(förena(etiketter, "/"))
